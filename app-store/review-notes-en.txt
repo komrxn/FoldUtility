@@ -1,0 +1,16 @@
+FoldUtility is a native macOS visual utility. There is no account, login, subscription, activation code or backend.
+
+Review without screen access or a lid sensor:
+1. Open Studio. Choose Silk, Shade or Frost.
+2. Move the Preview angle slider, or press Play preview. This uses a generated sample image and the production Metal renderer.
+3. Adjust Perspective, Extra depth, Blur and Shadow.
+
+Automatic desktop effect:
+1. Use a compatible Apple silicon MacBook with a readable lid-angle sensor. The Your Mac tab shows actual availability. A desktop Mac or unavailable sensor can demonstrate manual Preview.
+2. Click Apply effect and grant Screen Recording permission when requested. Relaunch if macOS requires it.
+3. Move the lid slightly below the starting angle while keeping it comfortably open. The built-in desktop folds. Open it again to clear the overlay.
+4. Pause is available in the menu bar and through Command–Shift–Escape. When Hold while still is disabled, the effect clears after stillness.
+
+App Sandbox is enabled. The standard com.apple.security.device.usb entitlement supports read-only IOHID access to the built-in lid-angle device. It is not used for keyboard monitoring or simulated input. The app uses public IOHIDManager/IOHIDDeviceGetReport APIs. The Apple-specific lid-report payload is undocumented and sensor availability varies by MacBook model. There are no private framework symbols or temporary-exception entitlements.
+
+ScreenCaptureKit processes frames only in memory for the local overlay. No audio capture, saved screen recordings, analytics, tracking or screen uploads are implemented. Manual Preview needs no capture permission. Preferences are stored locally in the sandbox. The privacy manifest declares own preferences (CA92.1) and monotonic animation/timer timing (35F9.1).

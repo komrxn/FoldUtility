@@ -24,6 +24,14 @@ For a compilation check without signing, run `./scripts/archive-app-store.sh --u
 
 The App Store configuration enables App Sandbox and USB access for the read-only lid sensor. The sensor uses public IOKit APIs with an Apple-specific report format; hardware availability and App Review acceptance are not guaranteed.
 
+## Mac App Store assets
+
+The [submission kit](app-store/README.md) includes the 1024 px icon, six Mac screenshots at 2560×1600, English/Russian listing text, review notes and support/privacy page templates. Validate the assets on macOS with:
+
+```sh
+python3 scripts/app_store.py check-assets
+```
+
 ## Third-party components
 
 Includes components adapted from the MIT-licensed [BendMac](https://github.com/IuCC123/BendMac) project. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [the upstream license](licenses/BendMac-MIT.txt).

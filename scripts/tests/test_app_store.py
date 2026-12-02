@@ -8,6 +8,20 @@ SPEC.loader.exec_module(STORE)
 
 
 class AppStoreTests(unittest.TestCase):
+    def test_mac_screenshot_accepts_supported_landscape_size(self):
+        info = {"pixelWidth": "2560", "pixelHeight": "1600", "hasAlpha": "no", "space": "RGB", "format": "png"}
+        self.assertEqual(STORE.screenshot_errors(info), [])
+
+    def test_other_platform_sizes_and_alpha_are_rejected(self):
+        for width, height, alpha in [(1920, 1080, "no"), (1600, 2560, "no"), (2560, 1600, "yes")]:
+            info = {"pixelWidth": str(width), "pixelHeight": str(height), "hasAlpha": alpha, "space": "RGB", "format": "png"}
+            with self.subTest(width=width, height=height, alpha=alpha):
+                self.assertTrue(STORE.screenshot_errors(info))
+
+    def test_keyword_limit_counts_utf8_bytes(self):
+        self.assertEqual(STORE.metadata_errors({"keywords": "я" * 50}), [])
+        self.assertTrue(STORE.metadata_errors({"keywords": "я" * 51}))
+
     def settings(self):
         return {
             "CONFIGURATION": "AppStore", "ENABLE_APP_SANDBOX": "YES",

@@ -1,0 +1,10 @@
+{
+  "name": "FoldUtility",
+  "subtitle": "A desktop that moves with you",
+  "promotionalText": "Turn your MacBook's lid movement into a live desktop fold. Explore three styles, tune the effect, and try Preview before enabling Screen Recording.",
+  "description": "FoldUtility adds a live folding illusion to the built-in display of a compatible MacBook.\n\nMove the lid and watch your desktop change perspective smoothly. Choose Silk, Shade or Frost, then adjust perspective, extra depth, blur, shadow and the starting angle.\n\nFEATURES\n• Native Metal rendering at up to your display's refresh rate.\n• Three adjustable visual styles.\n• Manual Preview and Play without screen access or a lid sensor.\n• Follow lid Preview on compatible hardware.\n• Optional opening sound and launch at login.\n• Automatic clearing after stillness, or Hold while still.\n• Pause from the menu bar or with Command–Shift–Escape.\n• English and Russian interface.\n\nCOMPATIBILITY\nRequires Apple silicon and macOS 14 or later. The automatic effect also requires a readable lid-angle sensor and the built-in display of a compatible MacBook. Sensor availability varies by MacBook model. On unsupported hardware, manual Preview remains available. External displays do not receive the desktop effect. Check the Your Mac tab for the current sensor status. Protected video and HDR content may appear differently.\n\nPRIVACY\nScreen Recording permission is needed only for the live desktop effect. Frames are processed in memory on your Mac and released when the effect stops. FoldUtility does not record audio, save screen recordings, collect analytics or send your screen to a server. No account is required.\n\nHigh refresh rates increase active processing. Low Power Mode, thermal protection and measured GPU load may reduce the frame rate.",
+  "keywords": "desktop,fold,lid,macbook,animation,metal,blur,perspective,visual,utility",
+  "whatsNew": "Initial release with three fold styles, live lid tracking, manual Preview, display-synchronized animation and local screen processing.",
+  "primaryCategory": "Utilities",
+  "secondaryCategory": "Entertainment"
+}

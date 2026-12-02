@@ -1,26 +1,79 @@
 #!/usr/bin/env python3
-"""Validate publisher settings and App Store builds."""
+"""Validate Mac App Store assets, publisher settings and builds."""
 import argparse
-
 import hashlib
-
 import ipaddress
-
 import json
-
 import os
-
 import pathlib
-
 import plistlib
-
 import re
-
 import subprocess
-
 import sys
-
 import urllib.parse
+
+
+def image_info(path):
+    result = subprocess.run(
+        ["/usr/bin/sips", "-g", "pixelWidth", "-g", "pixelHeight", "-g", "hasAlpha", "-g", "space", "-g", "format", str(path)],
+        check=True, capture_output=True, text=True,
+    )
+    return dict(re.findall(r"^\s+(pixelWidth|pixelHeight|hasAlpha|space|format):\s*(.+)$", result.stdout, re.MULTILINE))
+
+
+def screenshot_errors(info):
+    errors = []
+    size = (int(info.get("pixelWidth", 0)), int(info.get("pixelHeight", 0)))
+    if size not in {(1280, 800), (1440, 900), (2560, 1600), (2880, 1800)}:
+        errors.append("Use an accepted Mac landscape screenshot size with a 16:10 ratio.")
+    if info.get("hasAlpha") != "no" or info.get("space") != "RGB":
+        errors.append("Screenshots must use RGB without an alpha channel.")
+    if info.get("format") not in {"png", "jpeg"}:
+        errors.append("Screenshots must be PNG or JPEG.")
+    return errors
+
+
+def metadata_errors(metadata):
+    errors = []
+    for key, limit in {"name": 30, "subtitle": 30, "promotionalText": 170, "description": 4000, "whatsNew": 4000}.items():
+        if len(metadata.get(key, "")) > limit:
+            errors.append(f"{key} exceeds {limit} characters.")
+    if len(metadata.get("keywords", "").encode("utf-8")) > 100:
+        errors.append("keywords exceeds 100 UTF-8 bytes.")
+    return errors
+
+
+def validate_assets(root):
+    catalog = root / "BendMac/Resources/Assets.xcassets/AppIcon.appiconset"
+    slots = json.loads((catalog / "Contents.json").read_text())["images"]
+    expected = {(f"{n}x{n}", f"{scale}x") for n in (16, 32, 128, 256, 512) for scale in (1, 2)}
+    actual = {(slot["size"], slot["scale"]) for slot in slots if slot.get("idiom") == "mac"}
+    if actual != expected or len(slots) != 10:
+        raise ValueError("The macOS AppIcon catalog must contain all ten 1x/2x slots.")
+    for slot in slots:
+        info = image_info(catalog / slot["filename"])
+        size = int(slot["size"].split("x")[0]) * int(slot["scale"][0])
+        if (int(info["pixelWidth"]), int(info["pixelHeight"])) != (size, size):
+            raise ValueError("Icon dimensions do not match the catalog slot: " + slot["filename"])
+    exported = root / "app-store/icons/FoldUtility-1024.png"
+    if exported.read_bytes() != (catalog / "icon-512@2x.png").read_bytes():
+        raise ValueError("The exported 1024 px icon must match the AppIcon used by the build.")
+    locales = {}
+    for locale in ("en-US", "ru-RU"):
+        images = sorted(p for p in (root / "app-store/screenshots" / locale).iterdir() if p.suffix.lower() in {".png", ".jpg", ".jpeg"})
+        if not 1 <= len(images) <= 10:
+            raise ValueError("Provide one to ten Mac screenshots for " + locale)
+        for path in images:
+            errors = screenshot_errors(image_info(path))
+            if errors:
+                raise ValueError(path.name + ": " + "; ".join(errors))
+        metadata = json.loads((root / "app-store/metadata" / (locale + ".json")).read_text())
+        errors = metadata_errors(metadata)
+        if errors:
+            raise ValueError(locale + ": " + "; ".join(errors))
+        locales[locale] = len(images)
+    return {"macIconSlots": len(slots), "iconPixels": [1024, 1024], "screenshots": locales, "status": "passed"}
+
 
 def public_https(value):
     try:
@@ -99,12 +152,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="action", required=True)
     sub.add_parser("check-env")
+    assets = sub.add_parser("check-assets")
+    assets.add_argument("--root", type=pathlib.Path, default=pathlib.Path(__file__).resolve().parents[1])
     app = sub.add_parser("check-app")
     app.add_argument("path", type=pathlib.Path)
     app.add_argument("--unsigned", action="store_true")
     app.add_argument("--require-publisher", action="store_true")
     args = parser.parse_args()
-    if args.action == "check-env":
+    if args.action == "check-assets":
+        print(json.dumps(validate_assets(args.root), indent=2))
+    elif args.action == "check-env":
         errors = configuration_errors(os.environ)
         if errors:
             raise ValueError("\n".join(errors))
