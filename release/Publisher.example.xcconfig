@@ -1,0 +1,7 @@
+// Replace every REPLACE value. Do not put passwords or private keys here.
+FOLD_APP_STORE_BUNDLE_ID = com.REPLACE.foldutility
+FOLD_APP_STORE_TEAM = REPLACE
+// The $() prevents xcconfig from treating // as a comment.
+FOLD_PRIVACY_POLICY_URL = https:/$()/REPLACE/privacy.html
+FOLD_SUPPORT_URL = https:/$()/REPLACE/support.html
+FOLD_PUBLISHER_COPYRIGHT = Copyright 2026 REPLACE

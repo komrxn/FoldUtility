@@ -1,0 +1,684 @@
+// !$*UTF8*$!
+{
+	"classes" = {
+	};
+	"objectVersion" = "77";
+	"archiveVersion" = "1";
+	"objects" = {
+		"F01000000000000000000005" = {
+			"isa" = "PBXShellScriptBuildPhase";
+			"buildActionMask" = "2147483647";
+			"files" = ();
+			"inputPaths" = ("$(SRCROOT)/scripts/app_store.py");
+			"outputPaths" = ();
+			"name" = "Validate App Store publisher";
+			"shellPath" = "/bin/sh";
+			"shellScript" = "if [ \"$CONFIGURATION\" = AppStore ] && [ \"$CODE_SIGNING_ALLOWED\" != NO ]; then /usr/bin/python3 \"$SRCROOT/scripts/app_store.py\" check-env; fi\n";
+			"alwaysOutOfDate" = "1";
+			"runOnlyForDeploymentPostprocessing" = "0";
+		};
+		"F01000000000000000000001" = {
+			"isa" = "XCBuildConfiguration";
+			"buildSettings" = {
+				"CLANG_WARN_RANGE_LOOP_ANALYSIS" = "YES";
+				"CODE_SIGN_IDENTITY" = "-";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-O";
+				"CLANG_WARN_INFINITE_RECURSION" = "YES";
+				"SWIFT_COMPILATION_MODE" = "wholemodule";
+				"GCC_WARN_UNUSED_VARIABLE" = "YES";
+				"CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING" = "YES";
+				"CLANG_WARN_UNGUARDED_AVAILABILITY" = "YES_AGGRESSIVE";
+				"COPY_PHASE_STRIP" = "NO";
+				"CLANG_WARN_BOOL_CONVERSION" = "YES";
+				"CLANG_WARN_ENUM_CONVERSION" = "YES";
+				"CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS" = "YES";
+				"CLANG_WARN_COMMA" = "YES";
+				"MACOSX_DEPLOYMENT_TARGET" = "14.0";
+				"SWIFT_VERSION" = "5.0";
+				"CLANG_WARN_INT_CONVERSION" = "YES";
+				"ENABLE_STRICT_OBJC_MSGSEND" = "YES";
+				"CLANG_WARN_SUSPICIOUS_MOVE" = "YES";
+				"CLANG_WARN_EMPTY_BODY" = "YES";
+				"SDKROOT" = "macosx";
+				"CLANG_WARN_DOCUMENTATION_COMMENTS" = "YES";
+				"CODE_SIGN_STYLE" = "Manual";
+				"MTL_ENABLE_DEBUG_INFO" = "NO";
+				"MTL_FAST_MATH" = "YES";
+				"CLANG_CXX_LIBRARY" = "libc++";
+				"CLANG_ENABLE_OBJC_ARC" = "YES";
+				"GCC_WARN_UNINITIALIZED_AUTOS" = "YES_AGGRESSIVE";
+				"GCC_C_LANGUAGE_STANDARD" = "gnu11";
+				"CLANG_ENABLE_MODULES" = "YES";
+				"ALWAYS_SEARCH_USER_PATHS" = "NO";
+				"CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF" = "YES";
+				"CLANG_WARN_DIRECT_OBJC_ISA_USAGE" = "YES_ERROR";
+				"CLANG_WARN_CONSTANT_CONVERSION" = "YES";
+				"GCC_NO_COMMON_BLOCKS" = "YES";
+				"ENABLE_HARDENED_RUNTIME" = "YES";
+				"CLANG_WARN_OBJC_ROOT_CLASS" = "YES_ERROR";
+				"PRODUCT_NAME" = "$(TARGET_NAME)";
+				"GCC_WARN_64_TO_32_BIT_CONVERSION" = "YES";
+				"CLANG_CXX_LANGUAGE_STANDARD" = "gnu++14";
+				"CLANG_WARN__DUPLICATE_METHOD_MATCH" = "YES";
+				"DEBUG_INFORMATION_FORMAT" = "dwarf-with-dsym";
+				"GCC_WARN_UNDECLARED_SELECTOR" = "YES";
+				"CLANG_ANALYZER_NONNULL" = "YES";
+				"CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION" = "YES_AGGRESSIVE";
+				"CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER" = "YES";
+				"CLANG_ENABLE_OBJC_WEAK" = "YES";
+				"CLANG_WARN_STRICT_PROTOTYPES" = "YES";
+				"GCC_WARN_ABOUT_RETURN_TYPE" = "YES_ERROR";
+				"GCC_WARN_UNUSED_FUNCTION" = "YES";
+				"CLANG_WARN_UNREACHABLE_CODE" = "YES";
+				"ENABLE_NS_ASSERTIONS" = "NO";
+				"CLANG_WARN_NON_LITERAL_NULL_CONVERSION" = "YES";
+				"CLANG_WARN_OBJC_LITERAL_CONVERSION" = "YES";
+				"CODE_SIGN_INJECT_BASE_ENTITLEMENTS" = "NO";
+			};
+			"name" = "AppStore";
+		};
+		"F01000000000000000000002" = {
+			"isa" = "XCBuildConfiguration";
+			"buildSettings" = {
+				"LD_RUNPATH_SEARCH_PATHS" = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				"INFOPLIST_KEY_LSUIElement" = "NO";
+				"ASSETCATALOG_COMPILER_APPICON_NAME" = "AppIcon";
+				"INFOPLIST_FILE" = "BendMac/Info.plist";
+				"PRODUCT_MODULE_NAME" = "FoldUtility";
+				"GENERATE_INFOPLIST_FILE" = "YES";
+				"INFOPLIST_KEY_CFBundleDisplayName" = "FoldUtility";
+				"ARCHS" = "arm64";
+				"SDKROOT" = "macosx";
+				"PRODUCT_NAME" = "FoldUtility";
+				"INFOPLIST_KEY_LSApplicationCategoryType" = "public.app-category.utilities";
+				"COMBINE_HIDPI_IMAGES" = "YES";
+			};
+			"name" = "AppStore";
+			"baseConfigurationReference" = "F01000000000000000000004";
+		};
+		"F01000000000000000000003" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "AppStore";
+			"buildSettings" = {
+				"LD_RUNPATH_SEARCH_PATHS" = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/Frameworks",
+				);
+				"BUNDLE_LOADER" = "$(TEST_HOST)";
+				"CODE_SIGN_IDENTITY" = "-";
+				"TEST_HOST" = "$(BUILT_PRODUCTS_DIR)/FoldUtility.app/Contents/MacOS/FoldUtility";
+				"MACOSX_DEPLOYMENT_TARGET" = "14.0";
+				"GENERATE_INFOPLIST_FILE" = "YES";
+				"ARCHS" = "arm64";
+				"CODE_SIGN_STYLE" = "Manual";
+				"SDKROOT" = "macosx";
+				"SWIFT_VERSION" = "5.0";
+				"PRODUCT_NAME" = "FoldUtilityTests";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "local.foldutility.tests";
+			};
+		};
+		"F01000000000000000000004" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "text.xcconfig";
+			"path" = "release/AppStore.xcconfig";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"833FD97BAB0784D5EB20B95A" = {
+			"isa" = "PBXResourcesBuildPhase";
+			"buildActionMask" = "2147483647";
+			"files" = (
+			);
+			"runOnlyForDeploymentPostprocessing" = "0";
+		};
+		"4D7559DDB8F583D5334C8019" = {
+			"isa" = "XCConfigurationList";
+			"defaultConfigurationIsVisible" = "0";
+			"defaultConfigurationName" = "Debug";
+			"buildConfigurations" = (
+				"EF47E50E3BDC4B5722429B06",
+				"4B91EE540C22C7282A2BDA43",
+				"F01000000000000000000001",
+			);
+		};
+		"1F9D5A5230DFFE13BEFE4C2B" = {
+			"isa" = "PBXGroup";
+			"sourceTree" = "<group>";
+			"children" = (
+				"C208E0D11813D1717161D6D8",
+				"37AEA49F85A1C09F5158FAF3",
+				"4C888D888A87958B85875AA7",
+				"8A0E7710FBB751B3F439C9A8",
+				"F01000000000000000000004",
+			);
+		};
+		"0A5CFFDBDB096A6354FE5C1D" = {
+			"buildConfigurationList" = "3D969AA927F54A9A3392CC27";
+			"productReference" = "ED4D890DE57AAFD5A818A284";
+			"productType" = "com.apple.product-type.application";
+			"packageProductDependencies" = (
+				"A79B6EC0AF803A2868620F03",
+			);
+			"productName" = "FoldUtility";
+			"isa" = "PBXNativeTarget";
+			"buildPhases" = (
+				"F01000000000000000000005",
+				"20F75B2638893C0DC89BE992",
+				"833FD97BAB0784D5EB20B95A",
+				"AF4CE77B963D55C4E0078FB9",
+			);
+			"dependencies" = (
+			);
+			"name" = "FoldUtility";
+			"buildRules" = (
+			);
+			"fileSystemSynchronizedGroups" = (
+				"C208E0D11813D1717161D6D8",
+			);
+		};
+		"4C625F9A3757CD8FFB0C8861" = {
+			"buildConfigurationList" = "4D7559DDB8F583D5334C8019";
+			"packageReferences" = (
+				"6C3EC87641AAF08931F98027",
+			);
+			"targets" = (
+				"0A5CFFDBDB096A6354FE5C1D",
+				"5A7370FE44EF7F7FF78A2D0E",
+			);
+			"minimizedProjectReferenceProxies" = "1";
+			"developmentRegion" = "en";
+			"knownRegions" = (
+				"en",
+				"ru",
+				"Base",
+			);
+			"isa" = "PBXProject";
+			"productRefGroup" = "4C888D888A87958B85875AA7";
+			"projectDirPath" = "";
+			"attributes" = {
+				"LastUpgradeCheck" = "1430";
+				"BuildIndependentTargetsInParallel" = "YES";
+				"TargetAttributes" = {
+					"0A5CFFDBDB096A6354FE5C1D" = {
+						"ProvisioningStyle" = "Manual";
+					};
+					"5A7370FE44EF7F7FF78A2D0E" = {
+						"TestTargetID" = "0A5CFFDBDB096A6354FE5C1D";
+						"ProvisioningStyle" = "Manual";
+					};
+				};
+			};
+			"hasScannedForEncodings" = "0";
+			"mainGroup" = "1F9D5A5230DFFE13BEFE4C2B";
+			"preferredProjectObjectVersion" = "77";
+			"projectRoot" = "";
+		};
+		"37AEA49F85A1C09F5158FAF3" = {
+			"isa" = "PBXGroup";
+			"name" = "Frameworks";
+			"children" = (
+				"2B97CA6CED8030F620E638D2",
+				"BAB4A73B639EB6B962774A5B",
+				"3F7D423B8BBF12ECF6D978C0",
+				"3934019B3559FCC9DCCADB1F",
+				"DC485B35AC7BA11643B3440E",
+			);
+			"sourceTree" = "<group>";
+		};
+		"3D969AA927F54A9A3392CC27" = {
+			"isa" = "XCConfigurationList";
+			"defaultConfigurationIsVisible" = "0";
+			"defaultConfigurationName" = "Debug";
+			"buildConfigurations" = (
+				"F5AC036F698AE4C5366A2F55",
+				"0A9073A49B7E6A234162E0AE",
+				"F01000000000000000000002",
+			);
+		};
+		"EF47E50E3BDC4B5722429B06" = {
+			"isa" = "XCBuildConfiguration";
+			"buildSettings" = {
+				"CLANG_WARN_RANGE_LOOP_ANALYSIS" = "YES";
+				"CODE_SIGN_IDENTITY" = "-";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
+				"CLANG_WARN_INFINITE_RECURSION" = "YES";
+				"ONLY_ACTIVE_ARCH" = "YES";
+				"GCC_WARN_UNUSED_VARIABLE" = "YES";
+				"CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING" = "YES";
+				"CLANG_WARN_UNGUARDED_AVAILABILITY" = "YES_AGGRESSIVE";
+				"COPY_PHASE_STRIP" = "NO";
+				"CLANG_WARN_BOOL_CONVERSION" = "YES";
+				"CLANG_WARN_ENUM_CONVERSION" = "YES";
+				"CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS" = "YES";
+				"CLANG_WARN_COMMA" = "YES";
+				"SWIFT_ACTIVE_COMPILATION_CONDITIONS" = "DEBUG";
+				"MACOSX_DEPLOYMENT_TARGET" = "14.0";
+				"CLANG_WARN_INT_CONVERSION" = "YES";
+				"SWIFT_VERSION" = "5.0";
+				"ENABLE_STRICT_OBJC_MSGSEND" = "YES";
+				"CLANG_WARN_SUSPICIOUS_MOVE" = "YES";
+				"CLANG_WARN_EMPTY_BODY" = "YES";
+				"CLANG_WARN_DOCUMENTATION_COMMENTS" = "YES";
+				"SDKROOT" = "macosx";
+				"CODE_SIGN_STYLE" = "Manual";
+				"MTL_ENABLE_DEBUG_INFO" = "INCLUDE_SOURCE";
+				"MTL_FAST_MATH" = "YES";
+				"CLANG_CXX_LIBRARY" = "libc++";
+				"CLANG_ENABLE_OBJC_ARC" = "YES";
+				"GCC_WARN_UNINITIALIZED_AUTOS" = "YES_AGGRESSIVE";
+				"GCC_C_LANGUAGE_STANDARD" = "gnu11";
+				"CLANG_ENABLE_MODULES" = "YES";
+				"ALWAYS_SEARCH_USER_PATHS" = "NO";
+				"ENABLE_TESTABILITY" = "YES";
+				"CLANG_WARN_DIRECT_OBJC_ISA_USAGE" = "YES_ERROR";
+				"CLANG_WARN_CONSTANT_CONVERSION" = "YES";
+				"GCC_NO_COMMON_BLOCKS" = "YES";
+				"ENABLE_HARDENED_RUNTIME" = "YES";
+				"CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF" = "YES";
+				"CLANG_WARN_OBJC_ROOT_CLASS" = "YES_ERROR";
+				"PRODUCT_NAME" = "$(TARGET_NAME)";
+				"GCC_WARN_64_TO_32_BIT_CONVERSION" = "YES";
+				"CLANG_CXX_LANGUAGE_STANDARD" = "gnu++14";
+				"GCC_DYNAMIC_NO_PIC" = "NO";
+				"CLANG_WARN__DUPLICATE_METHOD_MATCH" = "YES";
+				"DEBUG_INFORMATION_FORMAT" = "dwarf";
+				"GCC_WARN_UNDECLARED_SELECTOR" = "YES";
+				"CLANG_ANALYZER_NONNULL" = "YES";
+				"CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION" = "YES_AGGRESSIVE";
+				"CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER" = "YES";
+				"CLANG_ENABLE_OBJC_WEAK" = "YES";
+				"CLANG_WARN_STRICT_PROTOTYPES" = "YES";
+				"GCC_OPTIMIZATION_LEVEL" = "0";
+				"GCC_WARN_ABOUT_RETURN_TYPE" = "YES_ERROR";
+				"GCC_WARN_UNUSED_FUNCTION" = "YES";
+				"CLANG_WARN_UNREACHABLE_CODE" = "YES";
+				"CLANG_WARN_NON_LITERAL_NULL_CONVERSION" = "YES";
+				"GCC_PREPROCESSOR_DEFINITIONS" = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				"CODE_SIGN_INJECT_BASE_ENTITLEMENTS" = "NO";
+				"CLANG_WARN_OBJC_LITERAL_CONVERSION" = "YES";
+			};
+			"name" = "Debug";
+		};
+		"3868AED0474D5FBA9DC52E2F" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "3F7D423B8BBF12ECF6D978C0";
+		};
+		"477629B3A06A941A1F8158B4" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "2B97CA6CED8030F620E638D2";
+		};
+		"C208E0D11813D1717161D6D8" = {
+			"isa" = "PBXFileSystemSynchronizedRootGroup";
+			"exceptions" = (
+				"FB200F63ECBEA62D56D0DD20",
+			);
+			"explicitFileTypes" = {
+			};
+			"explicitFolders" = (
+			);
+			"path" = "BendMac";
+			"sourceTree" = "<group>";
+		};
+		"4B91EE540C22C7282A2BDA43" = {
+			"isa" = "XCBuildConfiguration";
+			"buildSettings" = {
+				"CLANG_WARN_RANGE_LOOP_ANALYSIS" = "YES";
+				"CODE_SIGN_IDENTITY" = "-";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-O";
+				"CLANG_WARN_INFINITE_RECURSION" = "YES";
+				"SWIFT_COMPILATION_MODE" = "wholemodule";
+				"GCC_WARN_UNUSED_VARIABLE" = "YES";
+				"CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING" = "YES";
+				"CLANG_WARN_UNGUARDED_AVAILABILITY" = "YES_AGGRESSIVE";
+				"COPY_PHASE_STRIP" = "NO";
+				"CLANG_WARN_BOOL_CONVERSION" = "YES";
+				"CLANG_WARN_ENUM_CONVERSION" = "YES";
+				"CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS" = "YES";
+				"CLANG_WARN_COMMA" = "YES";
+				"MACOSX_DEPLOYMENT_TARGET" = "14.0";
+				"CLANG_WARN_INT_CONVERSION" = "YES";
+				"SWIFT_VERSION" = "5.0";
+				"ENABLE_STRICT_OBJC_MSGSEND" = "YES";
+				"CLANG_WARN_SUSPICIOUS_MOVE" = "YES";
+				"CLANG_WARN_EMPTY_BODY" = "YES";
+				"SDKROOT" = "macosx";
+				"CLANG_WARN_DOCUMENTATION_COMMENTS" = "YES";
+				"CODE_SIGN_STYLE" = "Manual";
+				"MTL_ENABLE_DEBUG_INFO" = "NO";
+				"MTL_FAST_MATH" = "YES";
+				"CLANG_CXX_LIBRARY" = "libc++";
+				"CLANG_ENABLE_OBJC_ARC" = "YES";
+				"GCC_WARN_UNINITIALIZED_AUTOS" = "YES_AGGRESSIVE";
+				"GCC_C_LANGUAGE_STANDARD" = "gnu11";
+				"CLANG_ENABLE_MODULES" = "YES";
+				"ALWAYS_SEARCH_USER_PATHS" = "NO";
+				"CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF" = "YES";
+				"CLANG_WARN_DIRECT_OBJC_ISA_USAGE" = "YES_ERROR";
+				"CLANG_WARN_CONSTANT_CONVERSION" = "YES";
+				"GCC_NO_COMMON_BLOCKS" = "YES";
+				"ENABLE_HARDENED_RUNTIME" = "YES";
+				"CLANG_WARN_OBJC_ROOT_CLASS" = "YES_ERROR";
+				"PRODUCT_NAME" = "$(TARGET_NAME)";
+				"GCC_WARN_64_TO_32_BIT_CONVERSION" = "YES";
+				"CLANG_CXX_LANGUAGE_STANDARD" = "gnu++14";
+				"CLANG_WARN__DUPLICATE_METHOD_MATCH" = "YES";
+				"DEBUG_INFORMATION_FORMAT" = "dwarf-with-dsym";
+				"GCC_WARN_UNDECLARED_SELECTOR" = "YES";
+				"CLANG_ANALYZER_NONNULL" = "YES";
+				"CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION" = "YES_AGGRESSIVE";
+				"CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER" = "YES";
+				"CLANG_ENABLE_OBJC_WEAK" = "YES";
+				"CLANG_WARN_STRICT_PROTOTYPES" = "YES";
+				"GCC_WARN_ABOUT_RETURN_TYPE" = "YES_ERROR";
+				"GCC_WARN_UNUSED_FUNCTION" = "YES";
+				"CLANG_WARN_UNREACHABLE_CODE" = "YES";
+				"ENABLE_NS_ASSERTIONS" = "NO";
+				"CLANG_WARN_NON_LITERAL_NULL_CONVERSION" = "YES";
+				"CLANG_WARN_OBJC_LITERAL_CONVERSION" = "YES";
+				"CODE_SIGN_INJECT_BASE_ENTITLEMENTS" = "NO";
+			};
+			"name" = "Release";
+		};
+		"2B97CA6CED8030F620E638D2" = {
+			"path" = "System/Library/Frameworks/AppKit.framework";
+			"isa" = "PBXFileReference";
+			"name" = "AppKit.framework";
+			"lastKnownFileType" = "wrapper.framework";
+			"sourceTree" = "SDKROOT";
+		};
+		"DC485B35AC7BA11643B3440E" = {
+			"path" = "System/Library/Frameworks/ScreenCaptureKit.framework";
+			"isa" = "PBXFileReference";
+			"name" = "ScreenCaptureKit.framework";
+			"lastKnownFileType" = "wrapper.framework";
+			"sourceTree" = "SDKROOT";
+		};
+		"ED4D890DE57AAFD5A818A284" = {
+			"path" = "FoldUtility.app";
+			"isa" = "PBXFileReference";
+			"includeInIndex" = "0";
+			"explicitFileType" = "wrapper.application";
+			"sourceTree" = "BUILT_PRODUCTS_DIR";
+		};
+		"43FAF554D12EF3B344F8F6AA" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "3934019B3559FCC9DCCADB1F";
+		};
+		"EE8FED12B563F96395B4E9E3" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "BAB4A73B639EB6B962774A5B";
+		};
+		"0A9073A49B7E6A234162E0AE" = {
+			"isa" = "XCBuildConfiguration";
+			"buildSettings" = {
+				"LD_RUNPATH_SEARCH_PATHS" = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				"INFOPLIST_KEY_NSHumanReadableCopyright" = "FoldUtility. Includes MIT-licensed BendMac components.";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "local.foldutility.app";
+				"MARKETING_VERSION" = "0.1.0";
+				"INFOPLIST_FILE" = "BendMac/Info.plist";
+				"GENERATE_INFOPLIST_FILE" = "YES";
+				"INFOPLIST_KEY_CFBundleDisplayName" = "FoldUtility";
+				"CODE_SIGN_ENTITLEMENTS" = "BendMac/BendMac.entitlements";
+				"SDKROOT" = "macosx";
+				"INFOPLIST_KEY_LSApplicationCategoryType" = "public.app-category.utilities";
+				"CURRENT_PROJECT_VERSION" = "1";
+				"COMBINE_HIDPI_IMAGES" = "YES";
+				"INFOPLIST_KEY_LSUIElement" = "NO";
+				"PRODUCT_NAME" = "FoldUtility";
+				"PRODUCT_MODULE_NAME" = "FoldUtility";
+				"ASSETCATALOG_COMPILER_APPICON_NAME" = "AppIcon";
+				"ARCHS" = "arm64";
+			};
+			"name" = "Release";
+		};
+		"3F7D423B8BBF12ECF6D978C0" = {
+			"path" = "System/Library/Frameworks/IOKit.framework";
+			"isa" = "PBXFileReference";
+			"name" = "IOKit.framework";
+			"lastKnownFileType" = "wrapper.framework";
+			"sourceTree" = "SDKROOT";
+		};
+		"95C0272BC3C083DA4425DE99" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "DC485B35AC7BA11643B3440E";
+		};
+		"BAB4A73B639EB6B962774A5B" = {
+			"path" = "System/Library/Frameworks/Carbon.framework";
+			"isa" = "PBXFileReference";
+			"name" = "Carbon.framework";
+			"lastKnownFileType" = "wrapper.framework";
+			"sourceTree" = "SDKROOT";
+		};
+		"AF4CE77B963D55C4E0078FB9" = {
+			"isa" = "PBXFrameworksBuildPhase";
+			"buildActionMask" = "2147483647";
+			"files" = (
+				"477629B3A06A941A1F8158B4",
+				"95C0272BC3C083DA4425DE99",
+				"43FAF554D12EF3B344F8F6AA",
+				"3868AED0474D5FBA9DC52E2F",
+				"EE8FED12B563F96395B4E9E3",
+				"CBE87E8FDEF6F2D23EA66E2D",
+			);
+			"runOnlyForDeploymentPostprocessing" = "0";
+		};
+		"4C888D888A87958B85875AA7" = {
+			"isa" = "PBXGroup";
+			"name" = "Products";
+			"children" = (
+				"ED4D890DE57AAFD5A818A284",
+				"C243DAE0978C77C05FD52410",
+			);
+			"sourceTree" = "<group>";
+		};
+		"3934019B3559FCC9DCCADB1F" = {
+			"path" = "System/Library/Frameworks/MetalKit.framework";
+			"isa" = "PBXFileReference";
+			"name" = "MetalKit.framework";
+			"lastKnownFileType" = "wrapper.framework";
+			"sourceTree" = "SDKROOT";
+		};
+		"20F75B2638893C0DC89BE992" = {
+			"isa" = "PBXSourcesBuildPhase";
+			"buildActionMask" = "2147483647";
+			"files" = (
+			);
+			"runOnlyForDeploymentPostprocessing" = "0";
+		};
+		"F5AC036F698AE4C5366A2F55" = {
+			"isa" = "XCBuildConfiguration";
+			"buildSettings" = {
+				"LD_RUNPATH_SEARCH_PATHS" = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				"INFOPLIST_KEY_NSHumanReadableCopyright" = "FoldUtility. Includes MIT-licensed BendMac components.";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "local.foldutility.debug";
+				"MARKETING_VERSION" = "0.1.0";
+				"INFOPLIST_FILE" = "BendMac/Info.plist";
+				"GENERATE_INFOPLIST_FILE" = "YES";
+				"INFOPLIST_KEY_CFBundleDisplayName" = "FoldUtility";
+				"CODE_SIGN_ENTITLEMENTS" = "BendMac/BendMac.entitlements";
+				"SDKROOT" = "macosx";
+				"INFOPLIST_KEY_LSApplicationCategoryType" = "public.app-category.utilities";
+				"CURRENT_PROJECT_VERSION" = "1";
+				"COMBINE_HIDPI_IMAGES" = "YES";
+				"INFOPLIST_KEY_LSUIElement" = "NO";
+				"PRODUCT_NAME" = "FoldUtility";
+				"PRODUCT_MODULE_NAME" = "FoldUtility";
+				"ASSETCATALOG_COMPILER_APPICON_NAME" = "AppIcon";
+				"ARCHS" = "arm64";
+			};
+			"name" = "Debug";
+		};
+		"FB200F63ECBEA62D56D0DD20" = {
+			"isa" = "PBXFileSystemSynchronizedBuildFileExceptionSet";
+			"membershipExceptions" = (
+				"Info.plist",
+				"BendMac.entitlements",
+				"AppStore.entitlements",
+			);
+			"target" = "0A5CFFDBDB096A6354FE5C1D";
+		};
+		"6C3EC87641AAF08931F98027" = {
+			"isa" = "XCLocalSwiftPackageReference";
+			"relativePath" = "Packages/FoldCore";
+		};
+		"A79B6EC0AF803A2868620F03" = {
+			"isa" = "XCSwiftPackageProductDependency";
+			"package" = "6C3EC87641AAF08931F98027";
+			"productName" = "FoldCore";
+		};
+		"CBE87E8FDEF6F2D23EA66E2D" = {
+			"isa" = "PBXBuildFile";
+			"productRef" = "A79B6EC0AF803A2868620F03";
+		};
+		"8A0E7710FBB751B3F439C9A8" = {
+			"isa" = "PBXFileSystemSynchronizedRootGroup";
+			"explicitFileTypes" = {
+			};
+			"explicitFolders" = (
+			);
+			"path" = "FoldUtilityTests";
+			"sourceTree" = "<group>";
+		};
+		"C243DAE0978C77C05FD52410" = {
+			"isa" = "PBXFileReference";
+			"explicitFileType" = "wrapper.cfbundle";
+			"includeInIndex" = "0";
+			"path" = "FoldUtilityTests.xctest";
+			"sourceTree" = "BUILT_PRODUCTS_DIR";
+		};
+		"38A68162B2D7E14132E3E5F7" = {
+			"isa" = "PBXSourcesBuildPhase";
+			"buildActionMask" = "2147483647";
+			"files" = (
+			);
+			"runOnlyForDeploymentPostprocessing" = "0";
+		};
+		"EA99225846981E42B10D7A08" = {
+			"isa" = "PBXFrameworksBuildPhase";
+			"buildActionMask" = "2147483647";
+			"files" = (
+				"B32D0E67D8FC9168672C68B0",
+			);
+			"runOnlyForDeploymentPostprocessing" = "0";
+		};
+		"36F635C852D03BDAF55E3ABE" = {
+			"isa" = "PBXResourcesBuildPhase";
+			"buildActionMask" = "2147483647";
+			"files" = (
+			);
+			"runOnlyForDeploymentPostprocessing" = "0";
+		};
+		"748EDA5482B6FEF5EC732273" = {
+			"isa" = "XCSwiftPackageProductDependency";
+			"package" = "6C3EC87641AAF08931F98027";
+			"productName" = "FoldCore";
+		};
+		"B32D0E67D8FC9168672C68B0" = {
+			"isa" = "PBXBuildFile";
+			"productRef" = "748EDA5482B6FEF5EC732273";
+		};
+		"D937B400E1D6AE167EF9C334" = {
+			"isa" = "PBXContainerItemProxy";
+			"containerPortal" = "4C625F9A3757CD8FFB0C8861";
+			"proxyType" = "1";
+			"remoteGlobalIDString" = "0A5CFFDBDB096A6354FE5C1D";
+			"remoteInfo" = "FoldUtility";
+		};
+		"6F44A99B7929A6310B138BBE" = {
+			"isa" = "PBXTargetDependency";
+			"target" = "0A5CFFDBDB096A6354FE5C1D";
+			"targetProxy" = "D937B400E1D6AE167EF9C334";
+		};
+		"2ECA9C0679E22C1863233A47" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Debug";
+			"buildSettings" = {
+				"PRODUCT_BUNDLE_IDENTIFIER" = "local.foldutility.tests";
+				"PRODUCT_NAME" = "FoldUtilityTests";
+				"GENERATE_INFOPLIST_FILE" = "YES";
+				"MACOSX_DEPLOYMENT_TARGET" = "14.0";
+				"SWIFT_VERSION" = "5.0";
+				"SDKROOT" = "macosx";
+				"ARCHS" = "arm64";
+				"TEST_HOST" = "$(BUILT_PRODUCTS_DIR)/FoldUtility.app/Contents/MacOS/FoldUtility";
+				"BUNDLE_LOADER" = "$(TEST_HOST)";
+				"LD_RUNPATH_SEARCH_PATHS" = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/Frameworks",
+				);
+				"CODE_SIGN_IDENTITY" = "-";
+				"CODE_SIGN_STYLE" = "Manual";
+			};
+		};
+		"A98947425182DBAD4FCE32E8" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Release";
+			"buildSettings" = {
+				"PRODUCT_BUNDLE_IDENTIFIER" = "local.foldutility.tests";
+				"PRODUCT_NAME" = "FoldUtilityTests";
+				"GENERATE_INFOPLIST_FILE" = "YES";
+				"MACOSX_DEPLOYMENT_TARGET" = "14.0";
+				"SWIFT_VERSION" = "5.0";
+				"SDKROOT" = "macosx";
+				"ARCHS" = "arm64";
+				"TEST_HOST" = "$(BUILT_PRODUCTS_DIR)/FoldUtility.app/Contents/MacOS/FoldUtility";
+				"BUNDLE_LOADER" = "$(TEST_HOST)";
+				"LD_RUNPATH_SEARCH_PATHS" = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/Frameworks",
+				);
+				"CODE_SIGN_IDENTITY" = "-";
+				"CODE_SIGN_STYLE" = "Manual";
+			};
+		};
+		"1C68F92F01CDE7EF3C7A92A4" = {
+			"isa" = "XCConfigurationList";
+			"defaultConfigurationIsVisible" = "0";
+			"defaultConfigurationName" = "Debug";
+			"buildConfigurations" = (
+				"2ECA9C0679E22C1863233A47",
+				"A98947425182DBAD4FCE32E8",
+				"F01000000000000000000003",
+			);
+		};
+		"5A7370FE44EF7F7FF78A2D0E" = {
+			"isa" = "PBXNativeTarget";
+			"name" = "FoldUtilityTests";
+			"productName" = "FoldUtilityTests";
+			"productType" = "com.apple.product-type.bundle.unit-test";
+			"productReference" = "C243DAE0978C77C05FD52410";
+			"buildConfigurationList" = "1C68F92F01CDE7EF3C7A92A4";
+			"buildPhases" = (
+				"38A68162B2D7E14132E3E5F7",
+				"EA99225846981E42B10D7A08",
+				"36F635C852D03BDAF55E3ABE",
+			);
+			"buildRules" = (
+			);
+			"dependencies" = (
+				"6F44A99B7929A6310B138BBE",
+			);
+			"fileSystemSynchronizedGroups" = (
+				"8A0E7710FBB751B3F439C9A8",
+			);
+			"packageProductDependencies" = (
+				"748EDA5482B6FEF5EC732273",
+			);
+		};
+	};
+	"rootObject" = "4C625F9A3757CD8FFB0C8861";
+}

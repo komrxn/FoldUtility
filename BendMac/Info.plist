@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDisplayName</key>
+	<string>FoldUtility</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(MARKETING_VERSION)</string>
+	<key>CFBundleVersion</key>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.utilities</string>
+	<key>LSUIElement</key>
+	<false/>
+	<key>NSScreenCaptureUsageDescription</key>
+	<string>FoldUtility processes the built-in display in memory to draw the live fold effect. It does not save or transmit your screen.</string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>FoldPrivacyPolicyURL</key>
+	<string>$(FOLD_PRIVACY_POLICY_URL)</string>
+	<key>FoldSupportURL</key>
+	<string>$(FOLD_SUPPORT_URL)</string>
+</dict>
+</plist>

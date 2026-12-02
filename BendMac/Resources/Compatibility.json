@@ -1,0 +1,50 @@
+{
+  "updated": "2026-10-06",
+  "entries": [
+    {
+      "name": "MacBook Air M1 (2020)",
+      "identifiers": [
+        "MacBookAir10,1"
+      ],
+      "category": "usuallyUnavailable",
+      "evidence": "Known problematic model reported by samhenrigold/LidAngleSensor. Preview remains available.",
+      "testedOS": null,
+      "evidenceRussian": "Проблемная модель по данным samhenrigold/LidAngleSensor. Ручной Preview доступен."
+    },
+    {
+      "name": "MacBook Pro 13-inch M1 / M2 with Touch Bar",
+      "identifiers": [
+        "MacBookPro17,1",
+        "Mac14,7"
+      ],
+      "category": "usuallyUnavailable",
+      "evidence": "M1/M2 Touch Bar models are reported problematic by samhenrigold/LidAngleSensor. Actual successful reads take precedence.",
+      "testedOS": null,
+      "evidenceRussian": "Модели M1/M2 с Touch Bar указаны как проблемные в samhenrigold/LidAngleSensor. Успешное реальное чтение имеет приоритет."
+    },
+    {
+      "name": "MacBook Pro 14/16-inch, from M1 Pro/Max",
+      "identifiers": [
+        "MacBookPro18,1",
+        "MacBookPro18,2",
+        "MacBookPro18,3",
+        "MacBookPro18,4"
+      ],
+      "category": "expected",
+      "evidence": "Sensor expected on this hardware family; exact model/OS still requires our lifecycle tests. Later models use runtime detection.",
+      "testedOS": null,
+      "evidenceRussian": "Для этого семейства ожидается датчик. Конкретная модель и ОС требуют проверки жизненного цикла. Новые модели определяются во время работы."
+    },
+    {
+      "name": "MacBook Air, from M2",
+      "identifiers": [
+        "Mac14,2",
+        "Mac14,15"
+      ],
+      "category": "expected",
+      "evidence": "Sensor expected on this hardware family; exact model/OS still requires our lifecycle tests. Later models use runtime detection.",
+      "testedOS": null,
+      "evidenceRussian": "Для этого семейства ожидается датчик. Конкретная модель и ОС требуют проверки жизненного цикла. Новые модели определяются во время работы."
+    }
+  ]
+}
